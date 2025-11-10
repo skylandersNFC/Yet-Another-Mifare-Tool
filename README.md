@@ -1,8 +1,5 @@
 # Yet Another Mifare Tool (YAMT)
 
-## V1.4.0 - Update pending...
-The current instructions are for V1.3.0
-
 ## How To Use
 
 1. Download the correct **[Yet-Another-Mifare-Tool-XXXX.zip](https://github.com/skylandersNFC/Yet-Another-Mifare-Tool/releases)** archive for you device  and **extract it**.
@@ -66,7 +63,7 @@ You can write to **[Mifare S50 1K](https://skylandersnfc.github.io/Docs/Skylande
 
 ---
 
- - **System.Exception: Failed to connect to NFC reader.**
+ - **System.Exception: Error opening NFC reader**
 > [!NOTE]
 > Please **connect** your **ACR122U** or **PN532 V2.0** NFC device. Ensure that you've downloaded the correct archive for your NFC device.
 > 
@@ -183,3 +180,27 @@ You can write to **[Mifare S50 1K](https://skylandersnfc.github.io/Docs/Skylande
 > If you are still having problems, install this as well: **[Visual C++ Redistributable Runtimes All-in-One](https://www.techpowerup.com/download/visual-c-redistributable-runtime-package-all-in-one/)**
 >
 > Extract the zip archive and run the included "install_all.bat" with admin privileges (right click, "Run as administrator").
+
+## About the upcoming Beta V1.4.0 
+
+Alright, I’ll level with you - I’ve been putting off this update for a while.
+Basically, YAMT was originally developed by someone else, who eventually dropped the project and didn’t want to be associated with it anymore.
+Fair enough. But back then, I was also pretty sloppy with keeping proper source code backups. All I had were some old V1 source code.
+The latest version we have (V1.3.0) only existed as a compiled build, since it was sent to me that way for distribution.
+
+However, since some changes were needed, I ended up decompiling the binary of the latest build, comparing it with the old source code, manually rewriting the missing parts and adding some proper error handling and more readable exception outputs.
+That way, the end user can finally understand what YAMT is trying to say - instead of asking on Discord, "What does this even mean?"
+
+However, there’s still one big problem: YAMT occasionally crashes during certain operations.
+The culprit seems to be an underlying library called LibNFC, which YAMT depends on.
+It’s actually that library that’s crashing - and when it does, it takes YAMT down with it.
+And honestly, there doesn’t seem to be an easy fix.
+I’ve tried so many things, but the damn thing still crashes occasionally - not always, just enough to drive you insane.
+
+So now I’m hesitant to release this new V1.4.0 version.
+I can already imagine people saying, "Oh, it crashed when I opened it" or something and that kind of feedback will just frustrate me further.
+Sure, the current V1.3.0 crashes too from time to time - but at least I don’t have to feel responsible for that one.
+
+So yeah, that’s the whole story.
+V1.4.0 is ready - with full source code, proper error messages, and some nice improvements.
+But until I find some magical way to stop those crashes… I’m not releasing jack shit O.o
