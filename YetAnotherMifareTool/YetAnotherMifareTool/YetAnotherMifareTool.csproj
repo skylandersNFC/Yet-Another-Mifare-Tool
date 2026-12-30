@@ -20,7 +20,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\LibnfcSharp\LibnfcSharp.Mifare\LibnfcSharp.Mifare.csproj" />
+    <ProjectReference Include="..\YetAnotherMifareTool.Core\YetAnotherMifareTool.Core.csproj" />
   </ItemGroup>
 
 </Project>

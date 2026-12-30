@@ -5,6 +5,34 @@ namespace LibnfcSharp.PInvoke
 {
     public static class Libnfc
     {
+        #if NET6_0_OR_GREATER
+                static Libnfc()
+                {
+                    NativeLibrary.SetDllImportResolver(typeof(Libnfc).Assembly, ResolveLibrary);
+                }
+
+                private static IntPtr ResolveLibrary(string libraryName, System.Reflection.Assembly assembly, DllImportSearchPath? searchPath)
+                {
+                    if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
+                    {
+                        return IntPtr.Zero;
+                    }
+
+                    if (libraryName is LibraryName or "libnfc.dll" or "nfc")
+                    {
+                        foreach (var candidate in new[] { "libnfc.so.6", "/lib/x86_64-linux-gnu/libnfc.so.6", "libnfc.so" })
+                        {
+                            if (NativeLibrary.TryLoad(candidate, assembly, searchPath, out var handle))
+                            {
+                                return handle;
+                            }
+                        }
+                    }
+
+                    return IntPtr.Zero;
+                }
+        #endif
+
         public const string LibraryName = "libnfc";
         public const int DeviceNameLength = 256;
         public const int DevicePortLength = 64;
@@ -56,7 +84,7 @@ namespace LibnfcSharp.PInvoke
         public static extern void Close(IntPtr pnd);
 
         [DllImport(LibraryName, EntryPoint = "nfc_list_devices", CallingConvention = CallingConvention.Cdecl)]
-        public static extern int ListDevices(IntPtr context, IntPtr connstrings, uint connstrings_len);
+        public static extern int ListDevices(IntPtr context, IntPtr connstrings, UIntPtr connstrings_len);
 
         [DllImport(LibraryName, EntryPoint = "nfc_abort_command", CallingConvention = CallingConvention.Cdecl)]
         public static extern int AbortCommand(IntPtr pnd);
@@ -65,7 +93,7 @@ namespace LibnfcSharp.PInvoke
         public static extern int InitiatorInit(IntPtr pnd);
 
         [DllImport(LibraryName, EntryPoint = "nfc_initiator_select_passive_target", CallingConvention = CallingConvention.Cdecl)]
-        public static extern int InitiatorSelectPassiveTarget(IntPtr pnd, NfcModulation nm, byte[] pbtInitData, uint szInitData, ref NfcTarget pnt);
+        public static extern int InitiatorSelectPassiveTarget(IntPtr pnd, NfcModulation nm, byte[] pbtInitData, UIntPtr szInitData, ref NfcTarget pnt);
 
         [DllImport(LibraryName, EntryPoint = "nfc_perror", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
         public static extern void Perror(IntPtr pnd, string s);
@@ -79,19 +107,19 @@ namespace LibnfcSharp.PInvoke
         public static extern int DeviceSetPropertyBool(IntPtr pnd, NfcProperty property, bool bEnable);
 
         [DllImport(LibraryName, EntryPoint = "nfc_initiator_transceive_bytes", CallingConvention = CallingConvention.Cdecl)]
-        public static extern int InitiatorTransceiveBytes(IntPtr pnd, byte[] pbtTx, uint szTx, byte[] pbtRx, uint szRx, int timeout);
+        public static extern int InitiatorTransceiveBytes(IntPtr pnd, byte[] pbtTx, UIntPtr szTx, byte[] pbtRx, UIntPtr szRx, int timeout);
 
         [DllImport(LibraryName, EntryPoint = "nfc_initiator_transceive_bits", CallingConvention = CallingConvention.Cdecl)]
-        public static extern int InitiatorTransceiveBits(IntPtr pnd, byte[] pbtTx, uint szTxBits, byte[] pbtTxPar, byte[] pbtRx, uint szRx, byte[] pbtRxPar);
+        public static extern int InitiatorTransceiveBits(IntPtr pnd, byte[] pbtTx, UIntPtr szTxBits, byte[] pbtTxPar, byte[] pbtRx, UIntPtr szRx, byte[] pbtRxPar);
 
         [DllImport(LibraryName, EntryPoint = "nfc_initiator_transceive_bytes_timed", CallingConvention = CallingConvention.Cdecl)]
-        public static extern int InitiatorTransceiveBytesTimed(IntPtr pnd, byte[] pbtTx, uint szTx, byte[] pbtRx, uint szRx, ref uint cycles);
+        public static extern int InitiatorTransceiveBytesTimed(IntPtr pnd, byte[] pbtTx, UIntPtr szTx, byte[] pbtRx, UIntPtr szRx, ref uint cycles);
 
         [DllImport(LibraryName, EntryPoint = "nfc_initiator_transceive_bits_timed", CallingConvention = CallingConvention.Cdecl)]
-        public static extern int InitiatorTransceiveBitsTimed(IntPtr pnd, byte[] pbtTx, uint szTxBits, byte[] pbtTxPar, byte[] pbtRx, uint szRx, byte[] pbtRxPar, ref uint cycles);
+        public static extern int InitiatorTransceiveBitsTimed(IntPtr pnd, byte[] pbtTx, UIntPtr szTxBits, byte[] pbtTxPar, byte[] pbtRx, UIntPtr szRx, byte[] pbtRxPar, ref uint cycles);
 
         [DllImport(LibraryName, EntryPoint = "iso14443a_crc_append", CallingConvention = CallingConvention.Cdecl)]
-        public static extern void Iso14443aCrcAppend(byte[] pbtData, uint szLen);
+        public static extern void Iso14443aCrcAppend(byte[] pbtData, UIntPtr szLen);
 
         [DllImport(LibraryName, EntryPoint = "nfc_version", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
         private static extern IntPtr _Version();
