@@ -1,0 +1,190 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="YetAnotherMifareTool.Avalonia.MainWindow"
+        RequestedThemeVariant="Light"
+        Title="Yet Another Mifare Tool v1.4.0 [YAMT]"
+        Icon="avares://YetAnotherMifareTool.Avalonia/Assets/icon.ico"
+        Width="1180" Height="860"
+        MinWidth="760" MinHeight="500"
+        FontSize="20"
+        WindowStartupLocation="CenterScreen">
+  <Window.Styles>
+    <!-- Tab strip headers (target both TabItem and inner text/presenter for FluentTheme) -->
+    <Style Selector="TabControl > TabItem">
+      <Setter Property="FontSize" Value="22" />
+      <Setter Property="FontWeight" Value="Bold" />
+      <Setter Property="Padding" Value="24,14" />
+      <Setter Property="MinHeight" Value="54" />
+    </Style>
+    <Style Selector="TabControl > TabItem TextBlock">
+      <Setter Property="FontSize" Value="22" />
+      <Setter Property="FontWeight" Value="Bold" />
+    </Style>
+
+    <!-- Action & clear buttons -->
+    <Style Selector="Button">
+      <Setter Property="FontSize" Value="20" />
+      <Setter Property="MinHeight" Value="50" />
+    </Style>
+
+    <!-- Path text boxes -->
+    <Style Selector="TextBox">
+      <Setter Property="FontSize" Value="20" />
+    </Style>
+
+    <!-- Colored log containers -->
+    <Style Selector="Border.LogHost">
+      <Setter Property="Background" Value="White" />
+      <Setter Property="BorderBrush" Value="#C8C8C8" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="4" />
+      <Setter Property="Padding" Value="10" />
+    </Style>
+  </Window.Styles>
+
+  <TabControl x:Name="tabControl" Margin="8">
+    <!-- Identify Tab -->
+    <TabItem Header="Identify">
+      <Grid RowDefinitions="Auto,*" RowSpacing="14" Margin="18,22,18,18">
+        <Grid Grid.Row="0" ColumnDefinitions="*,14,Auto">
+          <Button x:Name="btn_identifyCard"
+                  Grid.Column="0"
+                  Content="IDENTIFY TAG"
+                  FontWeight="Bold"
+                  HorizontalAlignment="Stretch"
+                  HorizontalContentAlignment="Center"
+                  Click="btn_identifyCard_Click" />
+          <Button x:Name="btn_clearLogIdentify"
+                  Grid.Column="2"
+                  Content="CLEAR LOG"
+                  Width="190"
+                  HorizontalContentAlignment="Center"
+                  Click="btn_clearLogIdentify_Click" />
+        </Grid>
+        <Border Grid.Row="1" Classes="LogHost">
+          <ScrollViewer x:Name="sv_logIdentify" VerticalScrollBarVisibility="Auto">
+            <StackPanel x:Name="rtb_logIdentify" Spacing="2" />
+          </ScrollViewer>
+        </Border>
+      </Grid>
+    </TabItem>
+
+    <!-- Read Tab -->
+    <TabItem Header="Read">
+      <Grid RowDefinitions="Auto,*" RowSpacing="14" Margin="18,22,18,18">
+        <Grid Grid.Row="0" ColumnDefinitions="*,14,Auto">
+          <Button x:Name="btn_readCard"
+                  Grid.Column="0"
+                  Content="READ TAG"
+                  FontWeight="Bold"
+                  HorizontalAlignment="Stretch"
+                  HorizontalContentAlignment="Center"
+                  Click="btn_readCard_Click" />
+          <Button x:Name="btn_clearLogRead"
+                  Grid.Column="2"
+                  Content="CLEAR LOG"
+                  Width="190"
+                  HorizontalContentAlignment="Center"
+                  Click="btn_clearLogRead_Click" />
+        </Grid>
+        <Border Grid.Row="1" Classes="LogHost">
+          <ScrollViewer x:Name="sv_logRead" VerticalScrollBarVisibility="Auto">
+            <StackPanel x:Name="rtb_logRead" Spacing="2" />
+          </ScrollViewer>
+        </Border>
+      </Grid>
+    </TabItem>
+
+    <!-- Write Tab -->
+    <TabItem Header="Write">
+      <Grid RowDefinitions="Auto,Auto,*" RowSpacing="14" Margin="18,22,18,18">
+        <Grid Grid.Row="0" ColumnDefinitions="*,14,Auto">
+          <TextBox x:Name="tb_dumpSelect"
+                   Grid.Column="0"
+                   IsReadOnly="True"
+                   MinHeight="50"
+                   VerticalContentAlignment="Center" />
+          <Button x:Name="btn_dumpSelect"
+                  Grid.Column="2"
+                  Content="SELECT DUMP"
+                  FontWeight="Bold"
+                  Width="205"
+                  HorizontalContentAlignment="Center"
+                  Click="btn_dumpSelect_Click" />
+        </Grid>
+        <Grid Grid.Row="1" ColumnDefinitions="*,14,Auto">
+          <Button x:Name="btn_dumpWrite"
+                  Grid.Column="0"
+                  Content="WRITE DUMP"
+                  FontWeight="Bold"
+                  HorizontalAlignment="Stretch"
+                  HorizontalContentAlignment="Center"
+                  Click="btn_dumpWrite_Click" />
+          <Button x:Name="btn_clearLogWrite"
+                  Grid.Column="2"
+                  Content="CLEAR LOG"
+                  Width="205"
+                  HorizontalContentAlignment="Center"
+                  Click="btn_clearLogWrite_Click" />
+        </Grid>
+        <Border Grid.Row="2" Classes="LogHost">
+          <ScrollViewer x:Name="sv_logWrite" VerticalScrollBarVisibility="Auto">
+            <StackPanel x:Name="rtb_logWrite" Spacing="2" />
+          </ScrollViewer>
+        </Border>
+      </Grid>
+    </TabItem>
+
+    <!-- Reset Tab -->
+    <TabItem Header="Reset">
+      <Grid RowDefinitions="Auto,*" RowSpacing="14" Margin="18,22,18,18">
+        <Grid Grid.Row="0" ColumnDefinitions="*,14,Auto">
+          <Button x:Name="btn_resetCard"
+                  Grid.Column="0"
+                  Content="RESET TAG"
+                  FontWeight="Bold"
+                  HorizontalAlignment="Stretch"
+                  HorizontalContentAlignment="Center"
+                  Click="btn_resetCard_Click" />
+          <Button x:Name="btn_clearLogReset"
+                  Grid.Column="2"
+                  Content="CLEAR LOG"
+                  Width="190"
+                  HorizontalContentAlignment="Center"
+                  Click="btn_clearLogReset_Click" />
+        </Grid>
+        <Border Grid.Row="1" Classes="LogHost">
+          <ScrollViewer x:Name="sv_logReset" VerticalScrollBarVisibility="Auto">
+            <StackPanel x:Name="rtb_logReset" Spacing="2" />
+          </ScrollViewer>
+        </Border>
+      </Grid>
+    </TabItem>
+
+    <!-- Format Tab -->
+    <TabItem Header="Format">
+      <Grid RowDefinitions="Auto,*" RowSpacing="14" Margin="18,22,18,18">
+        <Grid Grid.Row="0" ColumnDefinitions="*,14,Auto">
+          <Button x:Name="btn_setUid"
+                  Grid.Column="0"
+                  Content="FORMAT TAG"
+                  FontWeight="Bold"
+                  HorizontalAlignment="Stretch"
+                  HorizontalContentAlignment="Center"
+                  Click="btn_setUid_Click" />
+          <Button x:Name="btn_clearLogSetUid"
+                  Grid.Column="2"
+                  Content="CLEAR LOG"
+                  Width="190"
+                  HorizontalContentAlignment="Center"
+                  Click="btn_clearLogSetUid_Click" />
+        </Grid>
+        <Border Grid.Row="1" Classes="LogHost">
+          <ScrollViewer x:Name="sv_logSetUid" VerticalScrollBarVisibility="Auto">
+            <StackPanel x:Name="rtb_logSetUid" Spacing="2" />
+          </ScrollViewer>
+        </Border>
+      </Grid>
+    </TabItem>
+  </TabControl>
+</Window>

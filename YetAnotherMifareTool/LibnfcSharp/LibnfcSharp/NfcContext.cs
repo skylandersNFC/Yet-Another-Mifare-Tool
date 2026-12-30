@@ -22,7 +22,7 @@ namespace LibnfcSharp
         public List<string> ListDevices(int count = Libnfc.MaxUserDefinedDevices + 6)
         {
             IntPtr connectionStringsPointer = Marshal.AllocHGlobal(Libnfc.ConnectStringBufferSize * count);
-            var devicesCount = Libnfc.ListDevices(contextPointer, connectionStringsPointer, (uint)count);
+            var devicesCount = Libnfc.ListDevices(contextPointer, connectionStringsPointer, (UIntPtr)(uint)count);
 
             var devices = new List<string>(devicesCount);
             for (int i = 0; i < devicesCount; i++)

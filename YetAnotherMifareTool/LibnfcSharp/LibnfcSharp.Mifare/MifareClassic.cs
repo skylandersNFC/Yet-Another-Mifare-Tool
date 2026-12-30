@@ -203,7 +203,7 @@ namespace LibnfcSharp.Mifare
         {
             var gen2Ats = new byte[9] { 0x09, 0x78, 0x00, 0x91, 0x02, 0xDA, 0xBC, 0x19, 0x10 };
 
-            if (_target.TargetInfo.Iso14443aInfo.szAtsLen > 0 && _target.TargetInfo.Iso14443aInfo.abtAts.Take(gen2Ats.Length).SequenceEqual(gen2Ats))
+            if ((int)_target.TargetInfo.Iso14443aInfo.szAtsLen > 0 && _target.TargetInfo.Iso14443aInfo.abtAts.Take(gen2Ats.Length).SequenceEqual(gen2Ats))
             {
                 return true;
             }

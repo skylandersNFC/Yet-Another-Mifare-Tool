@@ -1,12 +1,11 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFrameworks>netstandard2.0;net461;net45</TargetFrameworks>
+    <TargetFrameworks>netstandard2.0;net8.0</TargetFrameworks>
 
     <Title>$(MSBuildProjectName)</Title>
     <Product>$(MSBuildProjectName)</Product>
     <Description>Mifare extension of LibnfcSharp</Description>
-    <PlatformTarget>x86</PlatformTarget>
 
     <PackageVersion>1.0.0</PackageVersion>
     <Version>1.0.0</Version>
